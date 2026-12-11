@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 Dating Wrapped</title>
+<meta name="claude:search" content="A funny New York dating and sex persona quiz styled like a 1990s DOS pixel-art palace adventure game. Players answer ten levels of questions about apps, run clubs, texting and bedroom habits, then get one of six lover personas with stats, a year-in-review wrapped card and a copyable share text. Torch-lit palace arches frame a pixel night skyline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a cheeky NYC party game, loud and colourful
+   IDEA a 1990s DOS palace adventure cartridge where each question is a level and the prize is your lover persona
+   PICTURE a pixel palace wall with three arches opening on a night skyline, torches, a hero sprite in the centre arch
+   COLOUR night indigo ground, sandstone gold palace, hot magenta and cyan accents, persona colour on the hero
+   TYPE Press Start 2P for titles and buttons, VT323 for text
+   LAYOUT one game screen: scene on top, dialog box beneath; on phones the scene shortens and the dialog stacks */
+:root{color-scheme:dark;--bg:#14111c;--ink:#efe7dc;--gold:#d9b46a;--sand:#b08850;--mag:#b5677a;--cyan:#8fbfb8;--panel:#1d1828;--line:#d9b46a;--dim:#a99db4}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:22px/1.25 "VT323",ui-monospace,monospace;overflow-x:clip}
+.px{font-family:"Press Start 2P",ui-monospace,monospace;letter-spacing:0}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:1100px;margin:0 auto;padding:22px max(16px,4vw) 12px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px}
+.top h1{margin:0;font-size:clamp(20px,3.6vw,34px);line-height:1.25;color:var(--gold);text-shadow:3px 3px 0 #00000080}
+.top p{margin:0;color:var(--dim);max-width:34ch}
+</style>
+<header class="top">
+  <h1 class="px">2026 Dating Wrapped</h1>
+  <p>Ten levels through the Palace of Situationships. Find out what kind of New York lover you were this year.</p>
+</header>
+
+<style>
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw) 40px}
+.screen{border:4px solid var(--gold);box-shadow:10px 10px 0 #00000066;background:var(--panel)}
+.scene{position:relative;aspect-ratio:16/7;min-height:220px;overflow:hidden;border-bottom:4px solid var(--gold);background:#141022}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.flame{animation:flick .5s steps(2) infinite}
+.flame.b{animation-delay:.25s}
+@keyframes flick{50%{transform:translateY(-1px);opacity:.75}}
+.hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;pointer-events:none}
+.hud span{background:#14111cd9;padding:6px 8px;border:2px solid var(--gold)}
+.hearts{display:flex;gap:3px;align-items:center}
+.hearts i{width:12px;height:11px;display:inline-block;background:#3a3046;clip-path:polygon(0 18%,18% 0,50% 18%,82% 0,100% 18%,100% 50%,50% 100%,0 50%)}
+.hearts i.on{background:var(--mag)}
+</style>
+<main class="wrap">
+<div class="screen">
+  <div class="scene" id="scene">
+    <svg id="svg" viewBox="0 0 320 140" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true"></svg>
+    <div class="hud px"><span id="lvl">Insert heart to start</span><span class="hearts" id="hearts"></span></div>
+  </div>
+
+<style>
+.dlg{padding:clamp(16px,3vw,28px)}
+.dlg h2{margin:0 0 10px;font-size:clamp(14px,2.2vw,20px);line-height:1.5;color:var(--gold)}
+.dlg .q{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0 0 18px;max-width:46ch}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#241e31;border:2px solid #4a405c;padding:12px 14px;min-height:56px;cursor:pointer;font-size:22px;line-height:1.1;box-shadow:4px 4px 0 #000}
+.opt b{font:12px "Press Start 2P",monospace;color:var(--cyan);flex:none;padding-top:4px}
+.opt:hover,.opt:focus-visible{background:var(--mag);border-color:var(--gold);outline:none;color:#fff}
+.opt:hover b,.opt:focus-visible b{color:#fff}
+.opt:active{transform:translate(4px,4px);box-shadow:none}
+.btn{font:12px/1.4 "Press Start 2P",monospace;background:var(--gold);color:#14111c;border:0;padding:14px 18px;min-height:48px;cursor:pointer;box-shadow:4px 4px 0 #00000066}
+.btn.alt{background:transparent;color:var(--gold);border:3px solid var(--gold);box-shadow:4px 4px 0 #000}
+.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.btn:active{transform:translate(4px,4px);box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:18px}
+.note{color:var(--dim);font-size:19px}
+.back{background:none;border:0;color:var(--dim);cursor:pointer;font-size:19px;padding:8px 0;min-height:44px;text-decoration:underline}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.scene{aspect-ratio:4/3}}
+</style>
+  <section class="dlg" id="dlg" aria-live="polite"></section>
+</div>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,32px)}
+.name{font-size:clamp(18px,3vw,28px);line-height:1.35;margin:4px 0 8px;text-shadow:3px 3px 0 #000}
+.tag{font-size:clamp(24px,2.8vw,28px);line-height:1.15;margin:0 0 16px}
+.blk{border-top:2px dashed #3e3550;padding-top:10px;margin-top:12px}
+.blk h3{font:11px/1.6 "Press Start 2P",monospace;color:var(--cyan);margin:0 0 4px}
+.blk p{margin:0}
+.stat{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:8px 0}
+.bar{height:16px;background:#2a2436;border:2px solid #000}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--pc) 0 10px,transparent 10px 12px)}
+.stat span:last-child{text-align:right;white-space:nowrap}
+.wr{background:#17131f;border:2px solid var(--pc);padding:14px}
+.wr h3{font:12px/1.6 "Press Start 2P",monospace;color:var(--gold);margin:0 0 10px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.nums div{border-left:4px solid var(--pc);padding-left:8px}
+.nums b{display:block;font:clamp(14px,2vw,18px)/1.5 "Press Start 2P",monospace;color:#fff;white-space:nowrap}
+.nums small{font-size:18px;color:var(--dim)}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.cast{margin-top:40px}
+.cast h2{font-size:14px;color:var(--gold);margin:0 0 14px;line-height:1.6}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.cg div{background:var(--panel);border:2px solid #2e283b;padding:12px;border-left:10px solid var(--c)}
+.cg b{display:block;font:11px/1.6 "Press Start 2P",monospace;color:var(--c)}
+.cg p{margin:4px 0 0;font-size:20px;color:var(--dim)}
+footer{color:var(--dim);font-size:20px;margin-top:32px;padding-top:16px;border-top:2px solid #2e283b}
+footer p{margin:0 0 6px}
+footer .ded{color:var(--ink);font-size:22px}
+footer a{color:var(--gold);text-underline-offset:3px}
+</style>
+<section class="cast">
+  <h2 class="px">The six lovers of 2026</h2>
+  <div class="cg" id="cast"></div>
+  <footer>
+    <p class="ded">To all my good dates in 2026. Not to the bad ones!</p>
+    <p>Made by Çiğdem Öztabak (cheedam) · <a href="mailto:cigdem@humanarium.co">cigdem@humanarium.co</a></p>
+    <p>For fun only, not a real psychological test.</p>
+  </footer>
+</section>
+</main>
+
+<script>
+{
+const P={
+S:{n:"The Situationship Sultan",c:"#d9a45a",t:"You rule a palace of “what are we?” and nobody has ever been granted an answer.",lover:"Excellent in person, legendary in theory. Most of your chemistry lived in the drafts folder.",date:"Drinks that end with “we should do this again,” and then you don't.",sig:"Keeping five chats alive like a juggler on the Union Square steps.",st:[82,64,12],reply:"3 to 9 hrs",boro:"Manhattan, Hinge radius",match:"The Rooftop Romantic. They will make you choose.",avoid:"Another Sultan. Two people waiting for the other to define it.",quest:"Meet one of them. In daylight."},
+R:{n:"The Rooftop Romantic",c:"#d98aa0",t:"You plan dates like Broadway openings, and the reviews are glowing.",lover:"Candles, a playlist, clean sheets, and you remember what they said three dates ago.",date:"Sunset on the pier, a reservation you snagged at midnight, the long way home.",sig:"Already scouting their neighborhood's farmers market for Saturday.",st:[74,18,91],reply:"11 min",boro:"West Village",match:"The Run Club Flirt. Early mornings, steady hearts.",avoid:"The Ghost of Bushwick. You'd plan a second date for nobody.",quest:"Let someone else book the table for once."},
+G:{n:"The Ghost of Bushwick",c:"#9cc7cf",t:"Mysterious, magnetic, and gone by brunch.",lover:"One unforgettable night, zero follow-up texts. They still think about you on the J train.",date:"A dive bar, a great conversation, a flawless Irish goodbye.",sig:"Liking their story instead of answering their message.",st:[88,79,7],reply:"Read, Thursday",boro:"Bushwick",match:"The Main Character Menace. Two ships, one night.",avoid:"The Delusional Optimist. They'll write a Substack about you.",quest:"Send one closing text. It takes nine words."},
+C:{n:"The Run Club Flirt",c:"#9cbf86",t:"Your love language is shared splits and post-run cortados.",lover:"Great stamina, impeccable hydration, checks in on consent and electrolytes.",date:"A 6am loop along the Hudson, then matcha with oat milk.",sig:"Strava kudos as foreplay.",st:[70,30,66],reply:"After cooldown",boro:"Williamsburg waterfront",match:"The Rooftop Romantic. They'll cheer at mile 20.",avoid:"The Main Character Menace. Never awake before noon.",quest:"Have one date that isn't also a workout."},
+D:{n:"The Delusional Optimist",c:"#a993cf",t:"One good date and you've already picked the co-op in Park Slope.",lover:"Deeply present, eye contact for days, whispers future plans at the worst possible moment.",date:"Anywhere, as long as it makes a good story for the wedding toast.",sig:"Reading “haha” as “I love you.”",st:[61,55,100],reply:"Instant + voice note",boro:"Park Slope, in your head",match:"The Rooftop Romantic. Finally, matching energy.",avoid:"The Situationship Sultan. You'd wait for a year.",quest:"Believe what they do, not what you imagined."},
+M:{n:"The Main Character Menace",c:"#c96a5f",t:"You are the plot twist in at least four other people's 2026 Wrapped.",lover:"Unpredictable, very good, slightly chaotic. Something got knocked over.",date:"A Partiful invite to someone else's party, a cab to a warehouse at 2am.",sig:"Arriving late, leaving with the DJ.",st:[97,88,23],reply:"When inspired",boro:"Lower East Side",match:"The Ghost of Bushwick. Nobody gets hurt, nobody gets a text.",avoid:"The Run Club Flirt. Your 6am is their bedtime.",quest:"Stay until the end of one story. Someone else's."}
+};
+const Q=[
+["It's 11:47pm on a Tuesday and your phone lights up. Who is it?",[["“u up?” from an ex you've blocked twice","M2G1"],["A Hinge match you've texted for six weeks and never met","S2"],["Confirmation for tomorrow's dinner. You booked it","R2"],["Nobody. You're rereading their “haha” from Saturday","D2"]]],
+["Where did your best 2026 situation begin?",[["Run club, an Othership sauna session, book club or a philosophy talk. Wherever the hot nerds are","C2"],["The apps. Always the apps","S2G1"],["A DJ party at Nowadays in Ridgewood, still dancing at sunrise","M2"],["Eye contact on the L train. It was fate, obviously","D2R1"]]],
+["Pick your first-date move.",[["Sunset walk on the pier, then oysters","R2"],["“Let's grab a drink near me” at 9:45pm","M2"],["A 6am run, then matcha","C2"],["Let them plan it, cancel 40 minutes before","G2"]]],
+["Your texting style this year:",[["Three-minute voice notes with chapters","D2"],["“lol” with no punctuation, two days later","G2"],["Memes only, five threads kept warm","S2"],["Instant replies, mostly Partiful links","M1R1"]]],
+["In bed, you are…",[["The planner: playlist, lighting, snacks after","R2"],["Spontaneous and a little dangerous. Furniture moved","M2"],["Athletic. It counts as zone 2 cardio","C2"],["Unforgettable, and gone before they wake up","G2"]]],
+["The red flag you ignored in 2026:",[["“I'm not looking for anything serious.” You heard “yet”","D2"],["No bed frame. Only a mattress and vibes","M1S1"],["“I'm bad at texting.” Reader, you're worse","G2"],["Their Strava had more activity than their feelings","C2"]]],
+["Peak number of talking stages at once?",[["One. I'm loyal, even to a fantasy","D2"],["Two or three, on rotation like a gym split","C1S1"],["Five or more. There is a spreadsheet","S2"],["Zero officially. Everyone thinks they're in one with me","M2G1"]]],
+["Your 2026 dating soundtrack:",[["A Fred again.. set, crying on the dance floor at 3am","M2"],["Sad indie on the walk home over the bridge","D2"],["Disco and a perfect cocktail at Jupiter Disco, then one more bar","R2"],["Silence. Do Not Disturb has been on since March","G2"]]],
+["How did your longest 2026 thing end?",[["I ghosted. Respectfully","G2"],["It didn't end. It's just paused. Since July","S2"],["A heartfelt talk on a bench in Washington Square","R2"],["I got rejected on the A train, three stops before Hoyt–Schermerhorn","D2"]]],
+["Your 2027 resolution:",[["Delete the apps. Redownload by Thursday","S1G1"],["Meet my person at a dinner party, like the old days","D1R1"],["Be the problem, but hotter","M2"],["Marathon PR and a partner who can pace me","C2"]]]
+];
+const K="SRGCDM";
+let st={i:-1,a:[]};
+const $=id=>document.getElementById(id);
+const dlg=$("dlg"),svg=$("svg");
+
+/* ---------- pixel scene ---------- */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const R=(x,y,w,h,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${c?` class="${c}"`:""}/>`;
+function bg(){
+  let s="";const sky=["#141022","#1a1530","#221b3c","#2e2446","#3d2d4f","#4f3955"];
+  sky.forEach((c,i)=>s+=R(0,i*14,320,14,c));
+  for(let i=0;i<40;i++)s+=R(Math.floor(rnd()*320),Math.floor(rnd()*50),1,1,"#fff");
+  [[4,0,6],[2,2,10],[0,4,14],[0,6,14],[0,8,14],[2,10,10],[4,12,6]].forEach(([x,y,w])=>s+=R(262+x,14+y,w,2,"#ffe9a8"));
+  s+=R(268,18,3,3,"#f0cf7a")+R(272,24,2,2,"#f0cf7a");
+  let x=0;while(x<320){const w=10+Math.floor(rnd()*18),h=26+Math.floor(rnd()*52),top=104-h;
+    s+=R(x,top,w,h,rnd()<.5?"#100c1a":"#17111f");
+    if(h>66)s+=R(x+Math.floor(w/2)-1,top-10,2,10,"#100c1a");
+    for(let wy=top+4;wy<100;wy+=5)for(let wx=x+2;wx<x+w-2;wx+=4)if(rnd()<.22)s+=R(wx,wy,2,2,rnd()<.85?"#c9a560":"#7fa8a2");
+    x+=w+1}
+  return s}
+const arches=[[64,48,60],[160,58,52],[256,48,60]];
+function clip(){let s="";arches.forEach(([cx,w,top])=>{const r=w/2;for(let i=0;i<r;i+=2){const hw=Math.round(Math.sqrt(r*r-(r-i)*(r-i))/2)*2;s+=R(cx-hw,top+i,hw*2,2,"#000")}s+=R(cx-r,top+r,w,120-top-r,"#000")});return s}
+const SP=["....hhhhh.....","...hhhhhhh....","...hsssssh....","...hsesesh....","...hsssssh....","....ssmss.....",".....sss....rr","...ttttttt..rr","..tttdttttt.g.","..tsttdttts.g.","..ss.tdtt.sss.","....ppppp.....","....pp.pp.....","....pp.pp.....","....pp.pp.....","...bbb.bbb...."];
+const SC={h:"#2b1408",s:"#e8a878",e:"#1a0b3d",m:"#b5677a",t:"var(--pc,#3de0ff)",d:"#00000055",p:"#2a2a5e",b:"#111",r:"#c0505f",g:"#3fbf4f"};
+function sprite(ox,oy,k){let s="";SP.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!==".")s+=R(ox+x*k,oy+y*k,k,k,SC[ch])}));return s}
+function torch(x,cls){return R(x-2,84,4,10,"#5a3414")+R(x-4,82,8,3,"#8a5520")+`<g class="flame ${cls}">`+R(x-3,74,6,8,"#ff6a1f")+R(x-2,70,4,6,"#ffb13d")+R(x-1,72,2,6,"#fff3b0")+`</g>`+R(x-10,66,20,24,"#ffb13d10")}
+function scene(win){
+  seed=7;let s=`<defs><g id="bg">${bg()}</g><clipPath id="ac">${clip()}</clipPath></defs><use href="#bg"/>`;
+  s+=R(0,38,320,82,"#8a6c4c");for(let x=0;x<320;x+=16)s+=R(x,30,10,8,"#8a6c4c")+R(x,30,10,2,"#a8875f");
+  for(let y=42,r=0;y<120;y+=8,r++){s+=R(0,y,320,1,"#6e5339");for(let x=(r%2)*12;x<320;x+=24)s+=R(x,y,1,8,"#6e5339")}
+  s+=R(0,38,320,3,"#a8875f");
+  s+=`<g clip-path="url(#ac)"><use href="#bg"/></g>`;
+  arches.forEach(([cx,w])=>s+=R(cx-w/2-4,110,w+8,4,"#6e5339")+R(cx-w/2-3,40,3,70,"#e8b04a00"));
+  s+=torch(112,"")+torch(208,"b");
+  for(let x=0;x<320;x+=10)for(let y=120;y<140;y+=10)s+=R(x,y,10,10,((x+y)/10)%2?"#4a3644":"#211a2a");
+  s+=R(0,120,320,2,"#a8875f");
+  s+=sprite(160-21,62,3)+R(146,110,28,3,"#00000055");
+  if(win){seed=11;for(let i=0;i<14;i++){const x=110+Math.floor(rnd()*100),y=48+Math.floor(rnd()*30);s+=R(x,y,2,2,"var(--pc)")+R(x+3,y,2,2,"var(--pc)")+R(x+1,y+2,3,2,"var(--pc)")}}
+  svg.innerHTML=s}
+
+/* ---------- game ---------- */
+function hud(){
+  $("lvl").textContent=st.i<0?"Insert heart to start":st.i>=Q.length?"Quest complete":`Level ${st.i+1} of ${Q.length}`;
+  $("hearts").innerHTML=Q.map((_,k)=>`<i class="${k<Math.max(0,st.i>=Q.length?Q.length:st.i)?"on":""}"></i>`).join("")}
+function title(){
+  dlg.innerHTML=`<h2 class="px">Welcome, brave dater.</h2><p class="q">Twelve months of apps, rooftops, run clubs and “u up?” texts. Survive ten levels and the palace will reveal what kind of lover and date you were in 2026.</p><div class="row"><button class="btn" id="go">Press start</button><span class="note">Keys 1 to 4 also work.</span></div>`;
+  $("go").onclick=()=>{st={i:0,a:[]};render();focusFirst()}}
+function ask(){
+  const [q,o]=Q[st.i];
+  dlg.innerHTML=`<h2 class="px">Level ${st.i+1}</h2><p class="q">${q}</p><div class="opts">${o.map((x,k)=>`<button class="opt" data-k="${k}"><b>${k+1}</b><span>${x[0]}</span></button>`).join("")}</div>${st.i>0?`<button class="back" id="bk">Back a level</button>`:""}`;
+  dlg.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  if(st.i>0)$("bk").onclick=()=>{st.i--;st.a.pop();render();focusFirst()}}
+function pick(k){st.a[st.i]=k;st.i++;render();focusFirst()}
+function score(){const t={};[...K].forEach(c=>t[c]=0);st.a.forEach((k,i)=>{const code=Q[i][1][k][1];for(let j=0;j<code.length;j+=2)t[code[j]]+=+code[j+1]});return t}
+function result(){
+  const t=score();const key=[...K].reduce((a,b)=>t[b]>t[a]?b:a,"S");const p=P[key];
+  const h=st.a.reduce((s,k,i)=>s+(k+1)*(i+3),0);
+  const tal=[1,3,6,0][st.a[6]];const dates=9+h%27;const hrs=40+(h*7)%180;const flags=2+t.D+t.S+(h%4);
+  document.documentElement.style.setProperty("--pc",p.c);
+  const stat=(l,v,txt)=>`<div class="stat"><span>${l}</span><div class="bar"><i style="width:${v}%"></i></div><span>${txt??v}</span></div>`;
+  dlg.innerHTML=`<div class="res"><div>
+    <h2 class="px" style="margin:0;color:var(--cyan);font-size:11px">Your 2026 lover persona</h2>
+    <p class="px name" style="color:${p.c}">${p.n}</p><p class="tag">${p.t}</p>
+    <div class="blk"><h3>As a lover</h3><p>${p.lover}</p></div>
+    <div class="blk"><h3>As a date</h3><p>${p.date}</p></div>
+    <div class="blk"><h3>Signature move</h3><p>${p.sig}</p></div>
+    <div class="blk"><h3>Best match / avoid</h3><p>${p.match}<br>${p.avoid}</p></div>
+    <div class="blk"><h3>2027 side quest</h3><p>${p.quest}</p></div>
+  </div><div>
+    ${stat("Rizz",p.st[0])}${stat("Red flags",p.st[1])}${stat("Commitment",p.st[2])}
+    <div class="wr" style="margin-top:16px"><h3>Your 2026 Wrapped</h3><div class="nums">
+      <div><b>${dates}</b><small>first dates</small></div>
+      <div><b>${tal===0?"0*":tal+"+"}</b><small>talking stages at once${tal===0?" (*officially)":""}</small></div>
+      <div><b>${hrs}h</b><small>swiping on the apps</small></div>
+      <div><b>${flags}</b><small>red flags ignored</small></div>
+      <div><b>${p.reply}</b><small>average reply time</small></div>
+      <div><b style="white-space:normal;font-size:12px">${p.boro}</b><small>top borough</small></div>
+    </div></div>
+    <div class="row"><button class="btn" id="cp">Copy my Wrapped</button><button class="btn alt" id="ag">Play again</button></div>
+    <p class="note" id="cpn" style="margin:10px 0 0"></p>
+  </div></div>`;
+  const txt=`My 2026 Dating Wrapped: I'm ${p.n}. ${p.t} ${dates} first dates, ${hrs}h on the apps, ${flags} red flags ignored, top borough: ${p.boro}. 2027 side quest: ${p.quest}`;
+  $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(txt);$("cpn").textContent="Copied. Paste it in the group chat."}catch(e){$("cpn").textContent=txt}};
+  $("ag").onclick=()=>{st={i:-1,a:[]};document.documentElement.style.removeProperty("--pc");render();$("go").focus()}}
+function render(){hud();scene(st.i>=Q.length);if(st.i<0)title();else if(st.i<Q.length)ask();else result()}
+function focusFirst(){const b=dlg.querySelector(".opt,.btn");b&&b.focus({preventScroll:true})}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;
+  if(st.i>=0&&st.i<Q.length&&/^[1-4]$/.test(e.key))pick(+e.key-1);
+  else if(st.i<0&&e.key==="Enter"&&document.activeElement===document.body)$("go").click()});
+$("cast").innerHTML=Object.values(P).map(p=>`<div style="--c:${p.c}"><b>${p.n}</b><p>${p.t}</p></div>`).join("");
+const start=d=>{if(d&&Array.isArray(d.a))st={i:d.i,a:d.a};render()};
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
